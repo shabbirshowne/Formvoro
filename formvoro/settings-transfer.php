@@ -67,6 +67,7 @@ function showne_contact_tools_page() {
     if ( 'imported' === $result ) echo '<div class="notice notice-success"><p>' . esc_html__( 'Settings imported. Review them before using the form.', 'formvoro' ) . '</p></div>';
     if ( 'invalid' === $result ) echo '<div class="notice notice-error"><p>' . esc_html__( 'Import failed. Check the file format, values and confirmation.', 'formvoro' ) . '</p></div>';
     if ( 'write_failed' === $result ) echo '<div class="notice notice-error"><p>' . esc_html__( 'The import failed and restoration was attempted. Review all settings before using the form.', 'formvoro' ) . '</p></div>';
+    showne_contact_tutorial();
     echo '<div class="showne-contact-panel"><h2>' . esc_html__( 'Configuration backup', 'formvoro' ) . '</h2><p>' . esc_html__( 'Includes form fields and notification settings. It excludes submissions, attachments, blocklists and retention settings. Protect the exported file because it includes the notification address.', 'formvoro' ) . '</p>';
     echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
     wp_nonce_field( 'showne_contact_settings_export' );
@@ -107,3 +108,67 @@ add_action( 'admin_post_showne_contact_settings_import', function () {
     if ( ! showne_contact_update_options( $values ) ) { wp_safe_redirect( $redirect . 'write_failed' ); exit; }
     wp_safe_redirect( $redirect . 'imported' ); exit;
 } );
+
+/** Self-contained help for administrators, including sites without GitHub access. */
+function showne_contact_tutorial() {
+    $lessons = array(
+        array(
+            __( 'Choose the right form', 'formvoro' ),
+            __( 'Already have a contact page using the Formvoro API? Edit its fields in Form builder. For a new WordPress page, open Forms and add a form. Give it a clear name such as Workshop inquiry. Save a draft while you work.', 'formvoro' ),
+            __( 'Changing the Contact page path in Settings only changes the dashboard shortcut. It does not create a page or install a form.', 'formvoro' ),
+        ),
+        array(
+            __( 'Edit fields and preview the result', 'formvoro' ),
+            __( 'The label is the question visitors see. Use a placeholder for an example and a description for instructions. Required blocks empty answers. Name, email, message and consent must stay required. You can make Subject optional.', 'formvoro' ),
+            __( 'Use Add field for extra questions. Choose half width for two short questions or full width for a message. Move up and Move down change the order. Preview each screen size, then save. Preview never sends mail.', 'formvoro' ),
+        ),
+        array(
+            __( 'Show a follow-up question', 'formvoro' ),
+            __( 'Add a dropdown called Topic. Enter Workshop and Other on separate lines. Add a short text field below it called Workshop name. In its visibility rule choose Topic and the Workshop option. Save and test both choices.', 'formvoro' ),
+            __( 'Radio buttons and dropdowns allow one choice. Checkboxes allow several. Defaults preselect answers. Clear obsolete defaults before removing choices. Hidden values are public, so never store secrets there.', 'formvoro' ),
+        ),
+        array(
+            __( 'Publish and test on a page', 'formvoro' ),
+            __( 'Publish your additional form. In Forms, copy its shortcode. Add a Shortcode block to a WordPress page, paste the code and update the page. Test while signed out with an address you control.', 'formvoro' ),
+            __( 'Check Submissions for the saved message. Disable a form to pause new entries without removing past messages. Duplicate creates a separate draft with its own ID.', 'formvoro' ),
+        ),
+        array(
+            __( 'Set up email and confirmations', 'formvoro' ),
+            __( 'In Settings, set Notification email to your team inbox and enable administrator notifications. Use {subject} in the subject line and {message} in the body. Save changes before sending a test email.', 'formvoro' ),
+            __( 'Automatic confirmation sends a separate email to the visitor. Use a sender authorized by your mail provider. On-screen confirmation changes the success text only. Verify both inboxes after a real test submission.', 'formvoro' ),
+        ),
+        array(
+            __( 'Read messages and download files', 'formvoro' ),
+            __( 'Open Submissions, filter by form or date and select a subject. Read the message and download trusted attachments from the message panel. One PDF, PNG or JPEG up to 1 MB is supported. Files stay in WordPress and are not attached to notifications.', 'formvoro' ),
+            __( 'Star important messages, assign a category and save private notes. Reply by email opens your mail app. Set Replied manually after sending. Archive keeps a record. Permanent deletion removes the stored attachment too.', 'formvoro' ),
+        ),
+        array(
+            __( 'Control spam and retention', 'formvoro' ),
+            __( 'Enter one blocked email or phrase per line in Settings. Matching messages are rejected before storage. Avoid common words that could block genuine inquiries.', 'formvoro' ),
+            __( 'Retention is off by default. Enabling it and confirming a period of 30 to 3650 days schedules older messages to move to Trash. Check your backup first. Turning retention off does not restore trashed messages.', 'formvoro' ),
+        ),
+        array(
+            __( 'Export messages or transfer a form', 'formvoro' ),
+            __( 'On Dashboard choose dates, status, form and CSV for spreadsheets or JSON for software. Download export contains message records. Keep it private. It cannot restore the database.', 'formvoro' ),
+            __( 'Export form in Forms copies one form. Import a form below creates a disabled draft. Import configuration replaces main fields and notification settings. Download the current configuration before replacing it. Never upload an inbox export here.', 'formvoro' ),
+        ),
+        array(
+            __( 'Understand counts and troubleshoot delivery', 'formvoro' ),
+            __( 'Analytics counts saved messages using your site timezone. Notification failures indicate a mail handoff problem. If a submission is present but mail is missing, check the recipient, spam folder and mail provider before retrying.', 'formvoro' ),
+            __( 'Diagnostics shows system versions and configuration. Download the report and review it before sharing. If saving fails, check the database and cache. Look for an existing message before submitting again.', 'formvoro' ),
+        ),
+    );
+    ?>
+    <section class="showne-contact-panel fv-tutorial" id="fv-tutorial" aria-labelledby="fv-guide-heading">
+        <h2 id="fv-guide-heading"><?php esc_html_e( 'Formvoro tutorial', 'formvoro' ); ?></h2>
+        <p><?php esc_html_e( 'Start with your first form or open a topic for help. Reading a lesson changes no settings.', 'formvoro' ); ?></p>
+        <?php foreach ( $lessons as $index => $lesson ) : ?>
+            <details>
+                <summary><span aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span><?php echo esc_html( $lesson[0] ); ?></summary>
+                <p><?php echo esc_html( $lesson[1] ); ?></p>
+                <p><?php echo esc_html( $lesson[2] ); ?></p>
+            </details>
+        <?php endforeach; ?>
+    </section>
+    <?php
+}

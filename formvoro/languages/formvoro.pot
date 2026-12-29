@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T08:26:08+00:00\n"
+"POT-Creation-Date: 2026-12-29T09:20:21+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: formvoro\n"
@@ -50,13 +50,13 @@ msgstr ""
 
 #: admin.php:12
 #: admin.php:91
-#: admin.php:451
+#: admin.php:479
 msgid "Settings"
 msgstr ""
 
 #: admin.php:21
 #: admin.php:91
-#: admin.php:451
+#: admin.php:479
 #: forms.php:119
 #: showne-contact.php:31
 msgid "Submissions"
@@ -76,7 +76,7 @@ msgstr ""
 #: admin.php:323
 #: admin.php:373
 #: admin.php:389
-#: admin.php:406
+#: admin.php:434
 #: attachments.php:26
 #: attachments.php:29
 #: builder-admin.php:13
@@ -91,8 +91,8 @@ msgstr ""
 #: forms.php:292
 #: forms.php:304
 #: settings-transfer.php:62
-#: settings-transfer.php:81
-#: settings-transfer.php:93
+#: settings-transfer.php:82
+#: settings-transfer.php:94
 msgid "Access denied."
 msgstr ""
 
@@ -577,28 +577,72 @@ msgstr ""
 msgid "Download diagnostic report"
 msgstr ""
 
-#: admin.php:418
-msgid "Mark as read"
+#: admin.php:403
+msgid "About Formvoro"
 msgstr ""
 
-#: admin.php:419
-msgid "Mark as new"
+#: admin.php:404
+msgid "One inbox for all your WordPress forms."
+msgstr ""
+
+#: admin.php:408
+msgid "Build contact forms, manage submissions, and track email notifications in WordPress."
+msgstr ""
+
+#: admin.php:410
+msgid "Developer & maintainer"
+msgstr ""
+
+#: admin.php:411
+msgid "Website"
+msgstr ""
+
+#: admin.php:412
+msgid "License"
+msgstr ""
+
+#: admin.php:415
+msgid "Tutorial"
+msgstr ""
+
+#: admin.php:416
+msgid "Support & feedback"
+msgstr ""
+
+#: admin.php:417
+msgid "Changelog"
+msgstr ""
+
+#: admin.php:418
+msgid "1.0.0-dev includes inbox filters, message navigation, form previews, configuration backups and the About panel."
 msgstr ""
 
 #: admin.php:420
+msgid "GitHub (private)"
+msgstr ""
+
+#: admin.php:446
+msgid "Mark as read"
+msgstr ""
+
+#: admin.php:447
+msgid "Mark as new"
+msgstr ""
+
+#: admin.php:448
 msgid "Mark as resolved"
 msgstr ""
 
-#: admin.php:421
+#: admin.php:449
 msgid "Archive"
 msgstr ""
 
-#: admin.php:422
+#: admin.php:450
 msgid "Mark as spam"
 msgstr ""
 
 #. translators: %d is the number of messages updated.
-#: admin.php:446
+#: admin.php:474
 #, php-format
 msgid "%d message updated."
 msgid_plural "%d messages updated."
@@ -1163,49 +1207,165 @@ msgstr ""
 msgid "The import failed and restoration was attempted. Review all settings before using the form."
 msgstr ""
 
-#: settings-transfer.php:70
+#: settings-transfer.php:71
 msgid "Configuration backup"
 msgstr ""
 
-#: settings-transfer.php:70
+#: settings-transfer.php:71
 msgid "Includes form fields and notification settings. It excludes submissions, attachments, blocklists and retention settings. Protect the exported file because it includes the notification address."
 msgstr ""
 
-#: settings-transfer.php:73
+#: settings-transfer.php:74
 msgid "Download configuration"
 msgstr ""
 
-#: settings-transfer.php:74
-#: settings-transfer.php:76
+#: settings-transfer.php:75
+#: settings-transfer.php:77
 msgid "Import configuration"
 msgstr ""
 
-#: settings-transfer.php:74
+#: settings-transfer.php:75
 msgid "Import replaces the current form fields and notification settings. Existing messages and retention settings are not changed."
 msgstr ""
 
-#: settings-transfer.php:76
+#: settings-transfer.php:77
 msgid "Configuration JSON (maximum 128 KB)"
 msgstr ""
 
-#: settings-transfer.php:76
+#: settings-transfer.php:77
 msgid "I understand that the current form and notification configuration will be replaced."
 msgstr ""
 
-#: settings-transfer.php:76
+#: settings-transfer.php:77
 msgid "Import a form"
 msgstr ""
 
-#: settings-transfer.php:76
+#: settings-transfer.php:77
 msgid "Creates a new disabled draft. Existing forms, settings and messages stay unchanged."
 msgstr ""
 
-#: settings-transfer.php:78
+#: settings-transfer.php:79
 msgid "Form JSON (maximum 128 KB)"
 msgstr ""
 
-#: settings-transfer.php:78
+#: settings-transfer.php:79
 msgid "Import form as draft"
+msgstr ""
+
+#: settings-transfer.php:116
+msgid "Choose the right form"
+msgstr ""
+
+#: settings-transfer.php:117
+msgid "Already have a contact page using the Formvoro API? Edit its fields in Form builder. For a new WordPress page, open Forms and add a form. Give it a clear name such as Workshop inquiry. Save a draft while you work."
+msgstr ""
+
+#: settings-transfer.php:118
+msgid "Changing the Contact page path in Settings only changes the dashboard shortcut. It does not create a page or install a form."
+msgstr ""
+
+#: settings-transfer.php:121
+msgid "Edit fields and preview the result"
+msgstr ""
+
+#: settings-transfer.php:122
+msgid "The label is the question visitors see. Use a placeholder for an example and a description for instructions. Required blocks empty answers. Name, email, message and consent must stay required. You can make Subject optional."
+msgstr ""
+
+#: settings-transfer.php:123
+msgid "Use Add field for extra questions. Choose half width for two short questions or full width for a message. Move up and Move down change the order. Preview each screen size, then save. Preview never sends mail."
+msgstr ""
+
+#: settings-transfer.php:126
+msgid "Show a follow-up question"
+msgstr ""
+
+#: settings-transfer.php:127
+msgid "Add a dropdown called Topic. Enter Workshop and Other on separate lines. Add a short text field below it called Workshop name. In its visibility rule choose Topic and the Workshop option. Save and test both choices."
+msgstr ""
+
+#: settings-transfer.php:128
+msgid "Radio buttons and dropdowns allow one choice. Checkboxes allow several. Defaults preselect answers. Clear obsolete defaults before removing choices. Hidden values are public, so never store secrets there."
+msgstr ""
+
+#: settings-transfer.php:131
+msgid "Publish and test on a page"
+msgstr ""
+
+#: settings-transfer.php:132
+msgid "Publish your additional form. In Forms, copy its shortcode. Add a Shortcode block to a WordPress page, paste the code and update the page. Test while signed out with an address you control."
+msgstr ""
+
+#: settings-transfer.php:133
+msgid "Check Submissions for the saved message. Disable a form to pause new entries without removing past messages. Duplicate creates a separate draft with its own ID."
+msgstr ""
+
+#: settings-transfer.php:136
+msgid "Set up email and confirmations"
+msgstr ""
+
+#: settings-transfer.php:137
+msgid "In Settings, set Notification email to your team inbox and enable administrator notifications. Use {subject} in the subject line and {message} in the body. Save changes before sending a test email."
+msgstr ""
+
+#: settings-transfer.php:138
+msgid "Automatic confirmation sends a separate email to the visitor. Use a sender authorized by your mail provider. On-screen confirmation changes the success text only. Verify both inboxes after a real test submission."
+msgstr ""
+
+#: settings-transfer.php:141
+msgid "Read messages and download files"
+msgstr ""
+
+#: settings-transfer.php:142
+msgid "Open Submissions, filter by form or date and select a subject. Read the message and download trusted attachments from the message panel. One PDF, PNG or JPEG up to 1 MB is supported. Files stay in WordPress and are not attached to notifications."
+msgstr ""
+
+#: settings-transfer.php:143
+msgid "Star important messages, assign a category and save private notes. Reply by email opens your mail app. Set Replied manually after sending. Archive keeps a record. Permanent deletion removes the stored attachment too."
+msgstr ""
+
+#: settings-transfer.php:146
+msgid "Control spam and retention"
+msgstr ""
+
+#: settings-transfer.php:147
+msgid "Enter one blocked email or phrase per line in Settings. Matching messages are rejected before storage. Avoid common words that could block genuine inquiries."
+msgstr ""
+
+#: settings-transfer.php:148
+msgid "Retention is off by default. Enabling it and confirming a period of 30 to 3650 days schedules older messages to move to Trash. Check your backup first. Turning retention off does not restore trashed messages."
+msgstr ""
+
+#: settings-transfer.php:151
+msgid "Export messages or transfer a form"
+msgstr ""
+
+#: settings-transfer.php:152
+msgid "On Dashboard choose dates, status, form and CSV for spreadsheets or JSON for software. Download export contains message records. Keep it private. It cannot restore the database."
+msgstr ""
+
+#: settings-transfer.php:153
+msgid "Export form in Forms copies one form. Import a form below creates a disabled draft. Import configuration replaces main fields and notification settings. Download the current configuration before replacing it. Never upload an inbox export here."
+msgstr ""
+
+#: settings-transfer.php:156
+msgid "Understand counts and troubleshoot delivery"
+msgstr ""
+
+#: settings-transfer.php:157
+msgid "Analytics counts saved messages using your site timezone. Notification failures indicate a mail handoff problem. If a submission is present but mail is missing, check the recipient, spam folder and mail provider before retrying."
+msgstr ""
+
+#: settings-transfer.php:158
+msgid "Diagnostics shows system versions and configuration. Download the report and review it before sharing. If saving fails, check the database and cache. Look for an existing message before submitting again."
+msgstr ""
+
+#: settings-transfer.php:163
+msgid "Formvoro tutorial"
+msgstr ""
+
+#: settings-transfer.php:164
+msgid "Start with your first form or open a topic for help. Reading a lesson changes no settings."
 msgstr ""
 
 #: showne-contact.php:19

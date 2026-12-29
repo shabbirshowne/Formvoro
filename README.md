@@ -8,6 +8,12 @@ Formvoro stores messages in WordPress so you can still read a submission if its 
 
 **Version** 1.0.0-dev · **Maintainer** [Shabbir Showne](https://shabbirshowne.com/) · [GPL-2.0-or-later](LICENSE)
 
+## [Start here · Illustrated tutorial](docs/tutorial.md)
+
+Follow a workshop inquiry from the first field to the saved submission. The guide includes 15 annotated screenshots, a conditional field example and separate checks for storage and mail.
+
+[![Formvoro dashboard with numbered controls](docs/screenshots/dashboard.png)](docs/tutorial.md)
+
 ## First submission
 
 1. [Build the plugin ZIP and install it](docs/installation.md) on a test site.

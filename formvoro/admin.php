@@ -112,7 +112,7 @@ function showne_contact_overview() {
     $today = new WP_Query( array( 'post_type' => 'showne_message', 'post_status' => 'private', 'date_query' => array( array( 'after' => current_time( 'Y-m-d' ) . ' 00:00:00', 'inclusive' => true ) ), 'posts_per_page' => 1, 'fields' => 'ids' ) );
     $unread = showne_contact_unread_count();
     showne_contact_admin_header( 'overview' );
-    echo '<div class="showne-contact-summary"><div><span>' . esc_html__( 'New messages', 'formvoro' ) . '</span><strong>' . esc_html( null === $unread ? 'Unavailable' : $unread ) . '</strong></div><div><span>' . esc_html__( 'Received today', 'formvoro' ) . '</span><strong>' . esc_html( $today->found_posts ) . '</strong></div><div><span>' . esc_html__( 'Saved messages', 'formvoro' ) . '</span><strong>' . esc_html( $total ) . '</strong></div><div><span>' . esc_html__( 'Notification recipient', 'formvoro' ) . '</span><strong>' . esc_html( showne_contact_option( 'showne_contact_recipient', get_option( 'admin_email' ) ) ) . '</strong></div></div>';
+    echo '<div class="showne-contact-summary fv-overview"><div><span>' . esc_html__( 'New messages', 'formvoro' ) . '</span><strong>' . esc_html( null === $unread ? 'Unavailable' : $unread ) . '</strong></div><div><span>' . esc_html__( 'Received today', 'formvoro' ) . '</span><strong>' . esc_html( $today->found_posts ) . '</strong></div><div><span>' . esc_html__( 'Saved messages', 'formvoro' ) . '</span><strong>' . esc_html( $total ) . '</strong></div><div><span>' . esc_html__( 'Notification recipient', 'formvoro' ) . '</span><strong class="fv-recipient" dir="ltr">' . esc_html( showne_contact_option( 'showne_contact_recipient', get_option( 'admin_email' ) ) ) . '</strong></div></div>';
     echo '<div class="showne-contact-panel"><h2>' . esc_html__( 'Recent messages', 'formvoro' ) . '</h2>';
     if ( ! $recent ) echo '<p>' . esc_html__( 'No messages yet. New submissions will appear here.', 'formvoro' ) . '</p>';
     else { echo '<ul class="showne-contact-recent">'; foreach ( $recent as $post ) { echo '<li><a href="' . esc_url( get_edit_post_link( $post->ID ) ) . '"><strong>' . esc_html( get_the_title( $post ) ) . '</strong><span>' . esc_html( get_post_meta( $post->ID, '_showne_contact_name', true ) ) . ' · ' . esc_html( get_the_date( '', $post ) ) . '</span></a></li>'; } echo '</ul>'; }
@@ -169,7 +169,7 @@ function showne_contact_settings_page() {
 }
 add_action( 'admin_enqueue_scripts', function ( $hook ) {
     if ( false === strpos( $hook, 'showne-contact-' ) ) return;
-    wp_enqueue_style( 'showne-contact-admin', plugins_url( 'admin.css', __FILE__ ), array(), '1.1.9' );
+    wp_enqueue_style( 'showne-contact-admin', plugins_url( 'admin.css', __FILE__ ), array(), '1.1.11' );
 } );
 
 add_filter( 'manage_showne_message_posts_columns', function ( $columns ) {
@@ -412,14 +412,12 @@ function showne_contact_diagnostics_page() {
             <div><dt><?php esc_html_e( 'License', 'formvoro' ); ?></dt><dd><a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a></dd></div>
         </dl>
         <footer>
-            <details><summary class="button"><?php esc_html_e( 'Documentation', 'formvoro' ); ?></summary>
-                <p><?php esc_html_e( 'Create a form in Forms, publish it, then paste its shortcode into a page. Use Form builder to edit the main contact form.', 'formvoro' ); ?></p>
-                <p><?php esc_html_e( 'Open Submissions to read messages and download attachments. Configure notifications in Settings and back up your configuration in Tools.', 'formvoro' ); ?></p>
-            </details>
+            <a class="button" href="<?php echo esc_url( admin_url( 'edit.php?post_type=showne_message&page=showne-contact-tools#fv-tutorial' ) ); ?>"><?php esc_html_e( 'Tutorial', 'formvoro' ); ?></a>
             <a class="button" href="https://shabbirshowne.com/contact"><?php esc_html_e( 'Support & feedback', 'formvoro' ); ?></a>
             <details><summary class="button"><?php esc_html_e( 'Changelog', 'formvoro' ); ?></summary>
                 <p><?php esc_html_e( '1.0.0-dev includes inbox filters, message navigation, form previews, configuration backups and the About panel.', 'formvoro' ); ?></p>
             </details>
+            <a class="button" href="https://github.com/shabbirshowne/Formvoro"><?php esc_html_e( 'GitHub (private)', 'formvoro' ); ?></a>
             <small>© 2026 Shabbir Showne</small>
         </footer>
     </section>

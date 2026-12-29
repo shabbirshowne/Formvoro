@@ -81,3 +81,20 @@
 .fv-about details[open] summary::after{content:'−'}
 .fv-about small{margin-inline-start:auto;font-size:12px}
 @media(max-width:600px){.fv-about small{flex-basis:100%;margin-top:6px}}
+
+/* Give the address room without changing the analytics cards. */
+.fv-overview .fv-recipient{font-size:15px;font-weight:600}
+@media(min-width:1101px){.showne-contact-summary.fv-overview{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(290px,1fr)}}
+@media(max-width:640px){.showne-contact-summary.fv-overview{grid-template-columns:1fr}}
+
+.fv-tutorial{margin:18px 0;scroll-margin-top:64px}
+.fv-tutorial details{border-top:1px solid #dbe7e3}
+.fv-tutorial summary{display:flex;align-items:center;gap:12px;min-height:44px;padding:5px 0;cursor:pointer;font-weight:600;color:#1c453e}
+.fv-tutorial summary::-webkit-details-marker{display:none}
+.fv-tutorial summary span{background:#e5f3ed;color:#24574e;border-radius:10px;padding:5px 8px;font-variant-numeric:tabular-nums}
+.fv-tutorial summary::after{content:'+';margin-inline-start:auto;font-size:18px}
+.fv-tutorial details[open] summary::after{content:'−'}
+.fv-tutorial summary:hover,.fv-tutorial details[open] summary{color:#08664c}
+.fv-tutorial summary:focus-visible{outline:2px solid #28544b;outline-offset:2px}
+.fv-tutorial details p{max-width:80ch;margin:0 0 14px;padding-inline-start:45px;line-height:1.65}
+@media(max-width:600px){.fv-tutorial details p{padding-inline-start:0}}
