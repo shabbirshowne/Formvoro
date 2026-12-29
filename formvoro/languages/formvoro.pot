@@ -1,0 +1,1612 @@
+# Copyright (C) 2026 Shabbir Showne
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Formvoro 1.0.0-dev\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/formvoro\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-29T08:26:08+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: formvoro\n"
+
+#. Plugin Name of the plugin
+#: showne-contact.php
+msgid "Formvoro"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: showne-contact.php
+msgid "https://shabbirshowne.com/"
+msgstr ""
+
+#. Description of the plugin
+#: showne-contact.php
+msgid "Create contact forms, manage submissions, and receive email notifications from your WordPress dashboard."
+msgstr ""
+
+#. Author of the plugin
+#: showne-contact.php
+msgid "Shabbir Showne"
+msgstr ""
+
+#: admin.php:11
+msgid "Formvoro – Dashboard"
+msgstr ""
+
+#: admin.php:11
+#: admin.php:91
+msgid "Dashboard"
+msgstr ""
+
+#: admin.php:12
+msgid "Formvoro – Settings"
+msgstr ""
+
+#: admin.php:12
+#: admin.php:91
+#: admin.php:451
+msgid "Settings"
+msgstr ""
+
+#: admin.php:21
+#: admin.php:91
+#: admin.php:451
+#: forms.php:119
+#: showne-contact.php:31
+msgid "Submissions"
+msgstr ""
+
+#: admin.php:22
+#: admin.php:91
+msgid "Forms"
+msgstr ""
+
+#: admin.php:29
+#: admin.php:108
+#: admin.php:126
+#: admin.php:305
+#: admin.php:312
+#: admin.php:315
+#: admin.php:323
+#: admin.php:373
+#: admin.php:389
+#: admin.php:406
+#: attachments.php:26
+#: attachments.php:29
+#: builder-admin.php:13
+#: builder-admin.php:26
+#: export.php:27
+#: export.php:100
+#: forms.php:205
+#: forms.php:224
+#: forms.php:239
+#: forms.php:265
+#: forms.php:280
+#: forms.php:292
+#: forms.php:304
+#: settings-transfer.php:62
+#: settings-transfer.php:81
+#: settings-transfer.php:93
+msgid "Access denied."
+msgstr ""
+
+#: admin.php:90
+msgid "Manage messages received through your contact page."
+msgstr ""
+
+#: admin.php:91
+#: builder-admin.php:4
+msgid "Form builder"
+msgstr ""
+
+#: admin.php:91
+#: admin.php:365
+msgid "Analytics"
+msgstr ""
+
+#: admin.php:91
+#: admin.php:366
+msgid "Diagnostics"
+msgstr ""
+
+#: admin.php:91
+#: settings-transfer.php:59
+msgid "Tools"
+msgstr ""
+
+#: admin.php:115
+msgid "New messages"
+msgstr ""
+
+#: admin.php:115
+msgid "Received today"
+msgstr ""
+
+#: admin.php:115
+msgid "Saved messages"
+msgstr ""
+
+#: admin.php:115
+msgid "Notification recipient"
+msgstr ""
+
+#: admin.php:116
+msgid "Recent messages"
+msgstr ""
+
+#: admin.php:117
+msgid "No messages yet. New submissions will appear here."
+msgstr ""
+
+#: admin.php:121
+msgid "View all messages"
+msgstr ""
+
+#: admin.php:122
+msgid "Open contact page"
+msgstr ""
+
+#: admin.php:131
+msgid "Settings saved."
+msgstr ""
+
+#: admin.php:132
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: admin.php:133
+msgid "Enter a valid automatic reply sender email, or leave it blank."
+msgstr ""
+
+#: admin.php:134
+msgid "Enter a sender name of up to 100 characters."
+msgstr ""
+
+#: admin.php:135
+msgid "Enter a local contact page path beginning with /."
+msgstr ""
+
+#: admin.php:136
+msgid "Enter a confirmation message of up to 300 characters."
+msgstr ""
+
+#: admin.php:137
+msgid "Enter a button label of up to 80 characters."
+msgstr ""
+
+#: admin.php:138
+msgid "Saving failed and restoration was attempted. Review the settings."
+msgstr ""
+
+#: admin.php:139
+msgid "Choose 30–3650 days, confirm the change and make sure WordPress Trash is enabled."
+msgstr ""
+
+#: admin.php:140
+msgid "WordPress accepted the test email. Inbox delivery is not confirmed."
+msgstr ""
+
+#: admin.php:141
+msgid "WordPress could not send the test email."
+msgstr ""
+
+#: admin.php:142
+msgid "Email notifications"
+msgstr ""
+
+#: admin.php:142
+msgid "Messages are saved even if email fails. WordPress cannot confirm inbox delivery."
+msgstr ""
+
+#: admin.php:144
+msgid "Notification email"
+msgstr ""
+
+#: admin.php:145
+msgid "Enable administrator notifications"
+msgstr ""
+
+#: admin.php:146
+#: admin.php:176
+#: builder.php:102
+msgid "Subject"
+msgstr ""
+
+#: admin.php:147
+#: admin.php:198
+#: builder.php:103
+msgid "Message"
+msgstr ""
+
+#: admin.php:148
+msgid "Contact page"
+msgstr ""
+
+#: admin.php:148
+msgid "Choose the local page opened from the dashboard, for example /contact."
+msgstr ""
+
+#: admin.php:148
+msgid "Contact page path"
+msgstr ""
+
+#: admin.php:149
+msgid "On-screen confirmation"
+msgstr ""
+
+#: admin.php:149
+msgid "Message after a successful submission"
+msgstr ""
+
+#: admin.php:150
+msgid "Submit button"
+msgstr ""
+
+#: admin.php:150
+msgid "Button label"
+msgstr ""
+
+#: admin.php:151
+msgid "Automatic confirmation"
+msgstr ""
+
+#: admin.php:151
+msgid "Send confirmation to the sender"
+msgstr ""
+
+#: admin.php:152
+msgid "Sender email (optional)"
+msgstr ""
+
+#: admin.php:152
+msgid "Use an address authorized by your mail provider. Your mail plugin or server may override the sender."
+msgstr ""
+
+#: admin.php:153
+msgid "Sender name (optional)"
+msgstr ""
+
+#: admin.php:154
+msgid "Confirmation subject"
+msgstr ""
+
+#: admin.php:155
+msgid "Confirmation message"
+msgstr ""
+
+#: admin.php:157
+msgid "Message retention"
+msgstr ""
+
+#: admin.php:157
+msgid "Disabled by default. Older messages are moved to WordPress Trash daily when enabled; WordPress may later permanently delete them."
+msgstr ""
+
+#: admin.php:158
+msgid "Automatically move old messages to Trash"
+msgstr ""
+
+#: admin.php:159
+msgid "Keep for days (30–3650)"
+msgstr ""
+
+#: admin.php:160
+msgid "I understand older messages will be moved to Trash when I enable or shorten retention."
+msgstr ""
+
+#: admin.php:161
+msgid "Spam protection"
+msgstr ""
+
+#: admin.php:161
+msgid "Enter one exact email address or phrase per line. Matching submissions are rejected."
+msgstr ""
+
+#: admin.php:162
+msgid "Blocked email addresses"
+msgstr ""
+
+#: admin.php:163
+msgid "Blocked phrases"
+msgstr ""
+
+#: admin.php:164
+msgid "Available variables: {name}, {email}, {subject}, {message}, {submission_id}, {submission_date}, {form_name}, {website_name}, {website_url}."
+msgstr ""
+
+#: admin.php:165
+msgid "Save changes"
+msgstr ""
+
+#: admin.php:168
+msgid "Send test email"
+msgstr ""
+
+#: admin.php:176
+msgid "Sender"
+msgstr ""
+
+#: admin.php:176
+#: admin.php:336
+msgid "Notification"
+msgstr ""
+
+#: admin.php:176
+#: admin.php:217
+#: export.php:6
+#: forms.php:184
+msgid "Status"
+msgstr ""
+
+#: admin.php:176
+#: forms.php:119
+msgid "Date"
+msgstr ""
+
+#: admin.php:180
+msgid "New"
+msgstr ""
+
+#: admin.php:180
+msgid "Read"
+msgstr ""
+
+#: admin.php:180
+msgid "Replied"
+msgstr ""
+
+#: admin.php:180
+msgid "Resolved"
+msgstr ""
+
+#: admin.php:180
+msgid "Archived"
+msgstr ""
+
+#: admin.php:180
+msgid "Spam"
+msgstr ""
+
+#: admin.php:192
+msgid "Accepted by mail system"
+msgstr ""
+
+#: admin.php:192
+#: admin.php:347
+msgid "Failed"
+msgstr ""
+
+#: admin.php:192
+msgid "Unknown"
+msgstr ""
+
+#: admin.php:197
+msgid "Message and attachment"
+msgstr ""
+
+#: admin.php:202
+msgid "Attachment:"
+msgstr ""
+
+#: admin.php:205
+msgid "Message workflow"
+msgstr ""
+
+#: admin.php:207
+msgid "Previous"
+msgstr ""
+
+#: admin.php:207
+msgid "Next"
+msgstr ""
+
+#: admin.php:215
+#: admin.php:274
+msgid "Category"
+msgstr ""
+
+#: admin.php:219
+msgid "Star this message"
+msgstr ""
+
+#: admin.php:220
+msgid "Private notes"
+msgstr ""
+
+#: admin.php:222
+msgid "Reply by email"
+msgstr ""
+
+#: admin.php:222
+msgid "Set Replied manually after sending."
+msgstr ""
+
+#: admin.php:259
+msgid "Filter by status"
+msgstr ""
+
+#: admin.php:259
+#: export.php:6
+msgid "All statuses"
+msgstr ""
+
+#: admin.php:266
+msgid "Filter by form"
+msgstr ""
+
+#: admin.php:266
+#: export.php:8
+msgid "All forms"
+msgstr ""
+
+#: admin.php:266
+#: export.php:8
+#: forms.php:159
+msgid "Contact"
+msgstr ""
+
+#: admin.php:268
+#: export.php:10
+msgid "Untitled form"
+msgstr ""
+
+#: admin.php:271
+#: export.php:6
+msgid "From"
+msgstr ""
+
+#: admin.php:271
+#: export.php:6
+msgid "To"
+msgstr ""
+
+#: admin.php:275
+msgid "Starred only"
+msgstr ""
+
+#: admin.php:322
+#: admin.php:328
+#: admin.php:353
+msgid "Retry notification"
+msgstr ""
+
+#: admin.php:327
+msgid "Message unavailable."
+msgstr ""
+
+#: admin.php:328
+msgid "This will send the selected message again to the configured administrator address. The sender will not receive another confirmation."
+msgstr ""
+
+#: admin.php:331
+msgid "Send notification again"
+msgstr ""
+
+#: admin.php:332
+msgid "Back to message"
+msgstr ""
+
+#: admin.php:339
+msgid "Accepted by WordPress mail. Inbox delivery is not confirmed."
+msgstr ""
+
+#: admin.php:339
+msgid "The notification failed."
+msgstr ""
+
+#: admin.php:339
+msgid "Notifications were disabled."
+msgstr ""
+
+#: admin.php:339
+msgid "Delivery status is unknown."
+msgstr ""
+
+#: admin.php:340
+msgid "Last attempt:"
+msgstr ""
+
+#: admin.php:343
+msgid "Notification history"
+msgstr ""
+
+#: admin.php:346
+msgid "Confirmation"
+msgstr ""
+
+#: admin.php:346
+msgid "Administrator"
+msgstr ""
+
+#: admin.php:347
+msgid "Accepted by WordPress"
+msgstr ""
+
+#: admin.php:347
+#: forms.php:188
+msgid "Disabled"
+msgstr ""
+
+#: admin.php:365
+msgid "Formvoro – Analytics"
+msgstr ""
+
+#: admin.php:366
+msgid "Formvoro – Diagnostics"
+msgstr ""
+
+#: admin.php:376
+msgid "Today"
+msgstr ""
+
+#: admin.php:376
+msgid "This week"
+msgstr ""
+
+#: admin.php:376
+msgid "This month"
+msgstr ""
+
+#: admin.php:386
+msgid "Notification failures"
+msgstr ""
+
+#: admin.php:386
+msgid "About these numbers"
+msgstr ""
+
+#: admin.php:386
+msgid "Counts use saved messages and the WordPress site timezone. Notification failures record WordPress mail handoff failures; they do not measure inbox delivery."
+msgstr ""
+
+#: admin.php:392
+msgid "System information"
+msgstr ""
+
+#: admin.php:394
+msgid "Email status shows configuration only. Use the test email button in Settings to test WordPress mail handoff."
+msgstr ""
+
+#: admin.php:397
+msgid "Download diagnostic report"
+msgstr ""
+
+#: admin.php:418
+msgid "Mark as read"
+msgstr ""
+
+#: admin.php:419
+msgid "Mark as new"
+msgstr ""
+
+#: admin.php:420
+msgid "Mark as resolved"
+msgstr ""
+
+#: admin.php:421
+msgid "Archive"
+msgstr ""
+
+#: admin.php:422
+msgid "Mark as spam"
+msgstr ""
+
+#. translators: %d is the number of messages updated.
+#: admin.php:446
+#, php-format
+msgid "%d message updated."
+msgid_plural "%d messages updated."
+msgstr[0] ""
+msgstr[1] ""
+
+#: attachments.php:5
+msgid "The attachment could not be read."
+msgstr ""
+
+#: attachments.php:7
+msgid "The attachment could not be uploaded."
+msgstr ""
+
+#: attachments.php:8
+msgid "Attachments must be no larger than 1 MB."
+msgstr ""
+
+#: attachments.php:12
+msgid "Only PDF, PNG and JPEG files are allowed."
+msgstr ""
+
+#: attachments.php:14
+msgid "The attachment could not be verified."
+msgstr ""
+
+#: attachments.php:15
+msgid "Attachments are temporarily unavailable."
+msgstr ""
+
+#: attachments.php:17
+msgid "The file contents do not match its extension."
+msgstr ""
+
+#: attachments.php:18
+msgid "The PDF could not be verified."
+msgstr ""
+
+#: attachments.php:21
+msgid "The image could not be verified."
+msgstr ""
+
+#: attachments.php:31
+#: attachments.php:33
+msgid "Attachment unavailable."
+msgstr ""
+
+#: builder-admin.php:4
+msgid "Formvoro – Form builder"
+msgstr ""
+
+#: builder-admin.php:18
+msgid "Form settings saved."
+msgstr ""
+
+#: builder-admin.php:19
+msgid "Saving failed and restoration was attempted. Review the form fields."
+msgstr ""
+
+#: builder-admin.php:20
+msgid "Form settings could not be saved. Check field identifiers and options."
+msgstr ""
+
+#: builder-admin.php:21
+msgid "Contact form fields"
+msgstr ""
+
+#: builder-admin.php:21
+msgid "Reorder fields, change labels and add questions. The subject can be optional; name, email, message and consent remain required."
+msgstr ""
+
+#: builder-admin.php:23
+#: forms.php:83
+msgid "Add field"
+msgstr ""
+
+#: builder-admin.php:23
+msgid "Save form"
+msgstr ""
+
+#: builder-admin.php:23
+msgid "JavaScript is required to edit the form."
+msgstr ""
+
+#: builder.php:5
+msgid "A form must have between 1 and 30 fields."
+msgstr ""
+
+#: builder.php:9
+msgid "Each field needs an identifier, type and label."
+msgstr ""
+
+#: builder.php:11
+msgid "Field identifiers must be unique and contain lowercase letters, numbers or underscores."
+msgstr ""
+
+#: builder.php:12
+msgid "This field type is not supported."
+msgstr ""
+
+#: builder.php:14
+msgid "Field labels must contain at most 120 characters."
+msgstr ""
+
+#: builder.php:16
+msgid "A placeholder is too long."
+msgstr ""
+
+#: builder.php:19
+#: builder.php:20
+msgid "This hidden field configuration is not supported."
+msgstr ""
+
+#: builder.php:21
+msgid "Hidden field values must be text."
+msgstr ""
+
+#: builder.php:23
+msgid "A hidden field value is too long."
+msgstr ""
+
+#: builder.php:29
+msgid "Field width must be full or half."
+msgstr ""
+
+#: builder.php:35
+#: builder.php:79
+msgid "Checkbox defaults must be a list of available choices."
+msgstr ""
+
+#: builder.php:37
+msgid "Custom validation messages are only available for custom fields."
+msgstr ""
+
+#: builder.php:39
+msgid "A custom validation message is too long."
+msgstr ""
+
+#: builder.php:43
+msgid "These settings are not available for this field."
+msgstr ""
+
+#: builder.php:44
+msgid "Core fields only support descriptions."
+msgstr ""
+
+#: builder.php:45
+msgid "Character limits are only available for custom text fields."
+msgstr ""
+
+#: builder.php:46
+msgid "Default choices are only available for dropdown and radio fields."
+msgstr ""
+
+#: builder.php:48
+msgid "Field descriptions must be text."
+msgstr ""
+
+#: builder.php:50
+msgid "A field description is too long."
+msgstr ""
+
+#: builder.php:55
+msgid "Character limits must be between 1 and 2000."
+msgstr ""
+
+#: builder.php:59
+msgid "Default values must be text."
+msgstr ""
+
+#: builder.php:61
+msgid "The default value is invalid or too long."
+msgstr ""
+
+#: builder.php:66
+msgid "Choice fields need between 1 and 30 options."
+msgstr ""
+
+#: builder.php:69
+msgid "Choice options must be text."
+msgstr ""
+
+#: builder.php:71
+msgid "Choice options must be unique and no longer than 120 characters."
+msgstr ""
+
+#: builder.php:75
+msgid "The default choice must match an available option."
+msgstr ""
+
+#: builder.php:87
+msgid "The field condition is invalid."
+msgstr ""
+
+#: builder.php:89
+msgid "A condition must match an earlier, unconditional choice field."
+msgstr ""
+
+#: builder.php:100
+msgid "Your name"
+msgstr ""
+
+#: builder.php:101
+msgid "Email address"
+msgstr ""
+
+#: builder.php:103
+msgid "Write your message"
+msgstr ""
+
+#: builder.php:104
+msgid "Attachment"
+msgstr ""
+
+#: builder.php:105
+msgid "I agree to the"
+msgstr ""
+
+#: builder.php:121
+msgid "Core fields cannot be conditional."
+msgstr ""
+
+#: builder.php:122
+msgid "A field uses a reserved identifier."
+msgstr ""
+
+#: builder.php:123
+msgid "Attachment must be a file field."
+msgstr ""
+
+#: builder.php:124
+msgid "The file field must use the attachment identifier."
+msgstr ""
+
+#: builder.php:125
+msgid "Only the existing privacy consent field is supported."
+msgstr ""
+
+#: builder.php:127
+msgid "Name, email, message and consent are required; the subject field must be present."
+msgstr ""
+
+#: builder.php:128
+msgid "Only one file field is supported."
+msgstr ""
+
+#: export.php:4
+msgid "Export messages"
+msgstr ""
+
+#: export.php:4
+msgid "Choose filters and a format for your download."
+msgstr ""
+
+#: export.php:8
+#: forms.php:6
+#: forms.php:119
+#: forms.php:166
+msgid "Form"
+msgstr ""
+
+#: export.php:11
+msgid "Format"
+msgstr ""
+
+#: export.php:11
+msgid "Download export"
+msgstr ""
+
+#: export.php:34
+msgid "Invalid date range."
+msgstr ""
+
+#: export.php:36
+msgid "Invalid status."
+msgstr ""
+
+#: export.php:43
+msgid "Invalid form."
+msgstr ""
+
+#: export.php:103
+msgid "Invalid selection."
+msgstr ""
+
+#: forms.php:6
+msgid "Additional forms"
+msgstr ""
+
+#: forms.php:6
+msgid "Add form"
+msgstr ""
+
+#: forms.php:6
+msgid "Edit form"
+msgstr ""
+
+#: forms.php:24
+#: forms.php:32
+msgid "This form is unavailable."
+msgstr ""
+
+#: forms.php:44
+msgid "Privacy Policy"
+msgstr ""
+
+#: forms.php:44
+msgid "privacy policy"
+msgstr ""
+
+#: forms.php:46
+msgid "(PDF, PNG, JPEG; max 1 MB)"
+msgstr ""
+
+#: forms.php:50
+#: builder-admin.js:47
+msgid "Select an option"
+msgstr ""
+
+#: forms.php:60
+msgid "Leave empty"
+msgstr ""
+
+#: forms.php:61
+msgid "JavaScript is required to submit this form."
+msgstr ""
+
+#: forms.php:81
+msgid "Form fields"
+msgstr ""
+
+#: forms.php:83
+msgid "Name, email, message and consent remain required. The subject can be optional."
+msgstr ""
+
+#: forms.php:83
+msgid "JavaScript is required to edit the fields."
+msgstr ""
+
+#: forms.php:84
+msgid "Shortcode:"
+msgstr ""
+
+#: forms.php:84
+msgid "Only published forms accept submissions. Moving a form to Trash does not delete its existing messages."
+msgstr ""
+
+#: forms.php:96
+msgid "Invalid fields. Check identifiers and choice options; the previous valid configuration was kept."
+msgstr ""
+
+#: forms.php:105
+msgid "The form fields could not be saved. Check the previous configuration and try again."
+msgstr ""
+
+#: forms.php:119
+msgid "Form ID"
+msgstr ""
+
+#: forms.php:119
+#: forms.php:181
+msgid "Shortcode"
+msgstr ""
+
+#: forms.php:119
+msgid "Last modified"
+msgstr ""
+
+#: forms.php:151
+msgid "Unavailable"
+msgstr ""
+
+#. translators: %d: ID of a deleted form.
+#: forms.php:162
+#, php-format
+msgid "Deleted form #%d"
+msgstr ""
+
+#: forms.php:181
+msgid "Copy"
+msgstr ""
+
+#: forms.php:188
+msgid "Enabled"
+msgstr ""
+
+#: forms.php:193
+msgid "Duplicate"
+msgstr ""
+
+#: forms.php:195
+msgid "Export form"
+msgstr ""
+
+#: forms.php:197
+msgid "Preview"
+msgstr ""
+
+#: forms.php:199
+msgid "Disable"
+msgstr ""
+
+#: forms.php:199
+msgid "Enable"
+msgstr ""
+
+#: forms.php:211
+#: forms.php:255
+#: forms.php:270
+#: forms.php:296
+#: forms.php:308
+msgid "Form unavailable."
+msgstr ""
+
+#: forms.php:213
+#: forms.php:258
+#: forms.php:310
+msgid "This form does not have a valid configuration."
+msgstr ""
+
+#: forms.php:225
+#: forms.php:244
+#: forms.php:246
+msgid "Invalid form file."
+msgstr ""
+
+#: forms.php:227
+msgid "The form name is invalid."
+msgstr ""
+
+#: forms.php:231
+msgid "The form could not be created."
+msgstr ""
+
+#: forms.php:234
+msgid "The form configuration could not be saved."
+msgstr ""
+
+#: forms.php:257
+msgid "The form status changed. Refresh the forms list and try again."
+msgstr ""
+
+#: forms.php:260
+msgid "The form status could not be changed."
+msgstr ""
+
+#: forms.php:264
+msgid "Change form status"
+msgstr ""
+
+#: forms.php:272
+#: forms.php:275
+msgid "Enable form"
+msgstr ""
+
+#: forms.php:272
+#: forms.php:275
+msgid "Disable form"
+msgstr ""
+
+#: forms.php:272
+msgid "This form will accept new submissions after it is enabled."
+msgstr ""
+
+#: forms.php:272
+msgid "This form will stop accepting new submissions. Existing messages will be kept."
+msgstr ""
+
+#: forms.php:276
+#: forms.php:300
+msgid "Back to forms"
+msgstr ""
+
+#: forms.php:284
+msgid "Invalid form status."
+msgstr ""
+
+#: forms.php:291
+#: forms.php:297
+msgid "Duplicate form"
+msgstr ""
+
+#: forms.php:297
+msgid "A disabled draft copy will be created. Existing messages are not copied or modified."
+msgstr ""
+
+#: forms.php:300
+msgid "Create draft copy"
+msgstr ""
+
+#: forms.php:312
+msgid "The draft copy could not be created."
+msgstr ""
+
+#: forms.php:313
+msgid "The draft copy could not be saved."
+msgstr ""
+
+#: notifications.php:10
+#: forms.js:37
+msgid "Your message has been received. Thank you!"
+msgstr ""
+
+#: notifications.php:18
+#: builder-admin.js:56
+msgid "Send message"
+msgstr ""
+
+#: settings-transfer.php:21
+msgid "Invalid settings file."
+msgstr ""
+
+#: settings-transfer.php:26
+msgid "A setting is missing or invalid."
+msgstr ""
+
+#: settings-transfer.php:29
+msgid "A notification setting is invalid."
+msgstr ""
+
+#: settings-transfer.php:32
+msgid "The automatic reply sender name is too long."
+msgstr ""
+
+#: settings-transfer.php:35
+msgid "The automatic reply sender email is invalid."
+msgstr ""
+
+#: settings-transfer.php:38
+msgid "The notification email is invalid."
+msgstr ""
+
+#: settings-transfer.php:41
+msgid "The button label is invalid."
+msgstr ""
+
+#: settings-transfer.php:44
+msgid "The confirmation message is invalid."
+msgstr ""
+
+#: settings-transfer.php:47
+msgid "A notification subject is too long."
+msgstr ""
+
+#: settings-transfer.php:50
+msgid "A notification message is too long."
+msgstr ""
+
+#: settings-transfer.php:59
+msgid "Formvoro tools"
+msgstr ""
+
+#: settings-transfer.php:67
+msgid "Settings imported. Review them before using the form."
+msgstr ""
+
+#: settings-transfer.php:68
+msgid "Import failed. Check the file format, values and confirmation."
+msgstr ""
+
+#: settings-transfer.php:69
+msgid "The import failed and restoration was attempted. Review all settings before using the form."
+msgstr ""
+
+#: settings-transfer.php:70
+msgid "Configuration backup"
+msgstr ""
+
+#: settings-transfer.php:70
+msgid "Includes form fields and notification settings. It excludes submissions, attachments, blocklists and retention settings. Protect the exported file because it includes the notification address."
+msgstr ""
+
+#: settings-transfer.php:73
+msgid "Download configuration"
+msgstr ""
+
+#: settings-transfer.php:74
+#: settings-transfer.php:76
+msgid "Import configuration"
+msgstr ""
+
+#: settings-transfer.php:74
+msgid "Import replaces the current form fields and notification settings. Existing messages and retention settings are not changed."
+msgstr ""
+
+#: settings-transfer.php:76
+msgid "Configuration JSON (maximum 128 KB)"
+msgstr ""
+
+#: settings-transfer.php:76
+msgid "I understand that the current form and notification configuration will be replaced."
+msgstr ""
+
+#: settings-transfer.php:76
+msgid "Import a form"
+msgstr ""
+
+#: settings-transfer.php:76
+msgid "Creates a new disabled draft. Existing forms, settings and messages stay unchanged."
+msgstr ""
+
+#: settings-transfer.php:78
+msgid "Form JSON (maximum 128 KB)"
+msgstr ""
+
+#: settings-transfer.php:78
+msgid "Import form as draft"
+msgstr ""
+
+#: showne-contact.php:19
+msgid "Deactivate the existing Formvoro contact plugin before activating this version. Your submissions and settings will remain in place."
+msgstr ""
+
+#: showne-contact.php:31
+msgid "Submission"
+msgstr ""
+
+#: showne-contact.php:68
+msgid "A similar message is already being processed. Please wait."
+msgstr ""
+
+#: showne-contact.php:69
+#: showne-contact.php:173
+#: showne-contact.php:177
+msgid "Your message could not be processed. Please try again or email us directly."
+msgstr ""
+
+#: showne-contact.php:89
+#: showne-contact.php:90
+#: showne-contact.php:148
+#: showne-contact.php:154
+msgid "Please check your message and try again."
+msgstr ""
+
+#: showne-contact.php:92
+#: showne-contact.php:138
+msgid "Please complete all required fields."
+msgstr ""
+
+#: showne-contact.php:94
+#: showne-contact.php:102
+msgid "Please check the required fields and your email address."
+msgstr ""
+
+#: showne-contact.php:123
+#: showne-contact.php:131
+msgid "Please check the form fields."
+msgstr ""
+
+#: showne-contact.php:126
+msgid "Please check your selected options."
+msgstr ""
+
+#: showne-contact.php:133
+msgid "A field is too long."
+msgstr ""
+
+#: showne-contact.php:134
+msgid "Please check your selected option."
+msgstr ""
+
+#: showne-contact.php:135
+msgid "Please check the email address."
+msgstr ""
+
+#: showne-contact.php:136
+msgid "Please enter a valid website URL."
+msgstr ""
+
+#: showne-contact.php:145
+#: showne-contact.php:155
+msgid "This submission cannot be accepted."
+msgstr ""
+
+#: showne-contact.php:158
+msgid "Attachments are not enabled."
+msgstr ""
+
+#: showne-contact.php:161
+msgid "Please add the required attachment."
+msgstr ""
+
+#: showne-contact.php:175
+msgid "Please wait a moment before sending another message."
+msgstr ""
+
+#: showne-contact.php:176
+msgid "This message was already submitted recently."
+msgstr ""
+
+#: showne-contact.php:178
+msgid "No subject"
+msgstr ""
+
+#: showne-contact.php:181
+#: showne-contact.php:197
+msgid "Your message could not be saved. Please email us directly."
+msgstr ""
+
+#: showne-contact.php:185
+msgid "The attachment could not be saved. Please try again."
+msgstr ""
+
+#: showne-contact.php:189
+#: showne-contact.php:193
+msgid "Your message could not be saved. Please try again."
+msgstr ""
+
+#: showne-contact.php:207
+msgid "Sender and delivery"
+msgstr ""
+
+#: showne-contact.php:211
+msgid "Name:"
+msgstr ""
+
+#: showne-contact.php:211
+msgid "Email:"
+msgstr ""
+
+#: showne-contact.php:212
+msgid "Copy email"
+msgstr ""
+
+#: showne-contact.php:213
+msgid "Mail accepted by WordPress:"
+msgstr ""
+
+#: showne-contact.php:213
+msgid "Yes"
+msgstr ""
+
+#: showne-contact.php:213
+msgid "No"
+msgstr ""
+
+#: builder-admin.js:11
+msgid "Short text"
+msgstr ""
+
+#: builder-admin.js:11
+msgid "Paragraph"
+msgstr ""
+
+#: builder-admin.js:11
+msgid "Email"
+msgstr ""
+
+#: builder-admin.js:11
+msgid "Phone"
+msgstr ""
+
+#: builder-admin.js:11
+msgid "Website URL"
+msgstr ""
+
+#: builder-admin.js:11
+msgid "Dropdown"
+msgstr ""
+
+#: builder-admin.js:11
+msgid "Radio choices"
+msgstr ""
+
+#: builder-admin.js:11
+msgid "Checkbox choices"
+msgstr ""
+
+#: builder-admin.js:11
+msgid "Hidden field"
+msgstr ""
+
+#: builder-admin.js:14
+#: builder-admin.js:15
+msgid "Form preview"
+msgstr ""
+
+#: builder-admin.js:15
+msgid "Visual preview only. Conditional fields are shown with their rules; save your changes to use them."
+msgstr ""
+
+#: builder-admin.js:16
+msgid "Preview width"
+msgstr ""
+
+#: builder-admin.js:20
+msgid "Desktop"
+msgstr ""
+
+#: builder-admin.js:20
+msgid "Tablet"
+msgstr ""
+
+#: builder-admin.js:20
+msgid "Mobile"
+msgstr ""
+
+#: builder-admin.js:32
+msgid "Add a field to see the preview."
+msgstr ""
+
+#: builder-admin.js:35
+#: builder-admin.js:47
+#: builder-admin.js:51
+msgid "Untitled field"
+msgstr ""
+
+#: builder-admin.js:36
+msgid "Hidden on the form; its fixed value is public. Do not use it for secrets."
+msgstr ""
+
+#. translators: 1: field label, 2: selected answer.
+#: builder-admin.js:40
+#, js-format
+msgid "Shown when %1$s is %2$s."
+msgstr ""
+
+#: builder-admin.js:40
+msgid "selected"
+msgstr ""
+
+#: builder-admin.js:45
+msgid "Consent"
+msgstr ""
+
+#. translators: 1: field number, 2: field label.
+#: builder-admin.js:67
+#, js-format
+msgid "Field %1$d: %2$s"
+msgstr ""
+
+#: builder-admin.js:69
+msgid "Field ID"
+msgstr ""
+
+#: builder-admin.js:70
+msgid "Label"
+msgstr ""
+
+#: builder-admin.js:71
+msgid "Type"
+msgstr ""
+
+#: builder-admin.js:72
+msgid "File upload"
+msgstr ""
+
+#: builder-admin.js:72
+msgid "Privacy consent"
+msgstr ""
+
+#: builder-admin.js:75
+msgid "Placeholder"
+msgstr ""
+
+#: builder-admin.js:77
+msgid "Field width"
+msgstr ""
+
+#: builder-admin.js:78
+msgid "Full width"
+msgstr ""
+
+#: builder-admin.js:78
+msgid "Half width"
+msgstr ""
+
+#: builder-admin.js:81
+msgid "Fixed value (public)"
+msgstr ""
+
+#: builder-admin.js:82
+msgid "This value is public and cannot be used for secrets. The server uses the saved value."
+msgstr ""
+
+#: builder-admin.js:86
+#: builder-admin.js:97
+#: builder-admin.js:102
+msgid "Description"
+msgstr ""
+
+#: builder-admin.js:92
+msgid "Server validation message (optional)"
+msgstr ""
+
+#: builder-admin.js:103
+msgid "Default value"
+msgstr ""
+
+#: builder-admin.js:104
+msgid "Character limit (optional)"
+msgstr ""
+
+#: builder-admin.js:110
+msgid "Show this field when (optional)"
+msgstr ""
+
+#: builder-admin.js:111
+msgid "Always show"
+msgstr ""
+
+#: builder-admin.js:112
+msgid "Previous condition is no longer valid"
+msgstr ""
+
+#: builder-admin.js:120
+msgid "Selected answer"
+msgstr ""
+
+#: builder-admin.js:122
+msgid "Previous answer is no longer available"
+msgstr ""
+
+#: builder-admin.js:129
+msgid "Choices, one per line"
+msgstr ""
+
+#: builder-admin.js:133
+msgid "No default choice"
+msgstr ""
+
+#: builder-admin.js:134
+msgid "Previous default is no longer available"
+msgstr ""
+
+#: builder-admin.js:138
+msgid "Default choice (optional)"
+msgstr ""
+
+#: builder-admin.js:142
+msgid "Default choices (optional)"
+msgstr ""
+
+#: builder-admin.js:148
+msgid "Choice no longer available"
+msgstr ""
+
+#: builder-admin.js:155
+msgid "Required"
+msgstr ""
+
+#: builder-admin.js:157
+msgid "Move up"
+msgstr ""
+
+#: builder-admin.js:158
+msgid "Move down"
+msgstr ""
+
+#: builder-admin.js:159
+msgid "Remove"
+msgstr ""
+
+#: builder-admin.js:159
+msgid "Remove this field? Existing messages will remain unchanged."
+msgstr ""
+
+#: builder-admin.js:164
+msgid "A form can have at most 30 fields."
+msgstr ""
+
+#: builder-admin.js:164
+msgid "New field"
+msgstr ""
+
+#: builder-admin.js:165
+msgid "Each field ID must be unique."
+msgstr ""
+
+#: forms-admin.js:11
+msgid "Email copied"
+msgstr ""
+
+#: forms-admin.js:12
+msgid "Please select and copy the email address above."
+msgstr ""
+
+#: forms-admin.js:24
+msgid "Copied"
+msgstr ""
+
+#: forms-admin.js:25
+msgid "Select and copy manually"
+msgstr ""
+
+#. translators: %s: label of a required checkbox group.
+#: forms.js:24
+#, js-format
+msgid "Please select at least one option for %s."
+msgstr ""
+
+#: forms.js:24
+msgid "this field"
+msgstr ""
+
+#: forms.js:30
+msgid "Sending…"
+msgstr ""
+
+#: forms.js:34
+#: forms.js:38
+msgid "Please try again later."
+msgstr ""
+
+#: forms.js:35
+msgid "Your message could not be confirmed as saved. Please try again."
+msgstr ""
+
+#: forms.js:37
+msgid "Your message was saved, but the email notification could not be sent."
+msgstr ""
