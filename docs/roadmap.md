@@ -2,7 +2,7 @@
 
 These are proposed milestones. They do not represent available features or a release date.
 
-## Before version 1.0.0
+## Continuous release checks
 
 - Reconcile user-facing version strings and regenerate the translation template.
 - Repeat clean installs and upgrades with current WordPress, PHP and persistent caches.

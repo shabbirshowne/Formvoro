@@ -149,7 +149,7 @@ Use Trash for removal and Restore to recover a message before Trash is emptied. 
 1. Open **Diagnostics** for versions, database, notification configuration and timezone.
 2. Download and review the diagnostic report before sharing it. Do not send credentials, attachments or personal submissions.
 3. **Tutorial** opens the local guide in Tools. **Support & feedback** opens the contact site. **Changelog** expands in place.
-4. **GitHub (private)** requires repository access. If GitHub displays a missing page, check your account and invitation. The local guide works independently.
+4. **GitHub** opens the public source repository and illustrated documentation. The local guide works independently.
 
 ![Tools tutorial with expandable lessons](screenshots/tutorial.png)
 

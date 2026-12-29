@@ -1,4 +1,4 @@
-# Formvoro user guide (development)
+# Formvoro user guide
 
 ## Create a form
 
@@ -34,4 +34,4 @@ Formvoro keeps message contents and optional attachments in the site's database.
 
 ## Troubleshooting
 
-The form requires JavaScript. If a message cannot be saved, it reports an error and retains entered text where possible. The development build also requires working database advisory locks and transients. Check the site's database, object cache and mail configuration, and use the direct email fallback provided by your site.
+The form requires JavaScript. If a message cannot be saved, it reports an error and retains entered text where possible. Formvoro also requires working database advisory locks and transients. Check the site's database, object cache and mail configuration, and use the direct email fallback provided by your site.

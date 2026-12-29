@@ -20,7 +20,7 @@ add_action( 'rest_api_init', function () {
     register_rest_route( 'showne-contact/v1', '/forms/(?P<id>\d+)/submit', array(
         'methods' => 'POST', 'permission_callback' => '__return_true',
         'callback' => function ( WP_REST_Request $request ) {
-            $id = absint( $request['id'] ); $schema = showne_contact_form_schema_for_id( $id );
+            $id = absint( $request->get_url_params()['id'] ?? 0 ); $schema = showne_contact_form_schema_for_id( $id );
             if ( ! $schema ) return new WP_Error( 'form_unavailable', __( 'This form is unavailable.', 'formvoro' ), array( 'status' => 404 ) );
             return showne_contact_process( $request, $schema, $id );
         },
@@ -30,13 +30,13 @@ add_shortcode( 'formvoro', function ( $attributes ) {
     $attributes = shortcode_atts( array( 'id' => 0 ), $attributes, 'formvoro' );
     $id = absint( $attributes['id'] ); $schema = showne_contact_form_schema_for_id( $id );
     if ( ! $schema ) return '<p>' . esc_html__( 'This form is unavailable.', 'formvoro' ) . '</p>';
-    wp_enqueue_script( 'formvoro-frontend', plugins_url( 'forms.js', __FILE__ ), array( 'wp-i18n' ), '1.0.0-dev.3', true );
+    wp_enqueue_script( 'formvoro-frontend', plugins_url( 'forms.js', __FILE__ ), array( 'wp-i18n' ), '1.0.0', true );
     wp_set_script_translations( 'formvoro-frontend', 'formvoro', plugin_dir_path( __FILE__ ) . 'languages' );
-    wp_enqueue_style( 'formvoro-frontend', plugins_url( 'forms.css', __FILE__ ), array(), '1.0.0-dev.3' );
+    wp_enqueue_style( 'formvoro-frontend', plugins_url( 'forms.css', __FILE__ ), array(), '1.0.0' );
     $instance = wp_unique_id( 'formvoro-' . $id . '-' );
     ob_start();
     ?>
-    <form class="formvoro-form" data-endpoint="<?php echo esc_url( rest_url( 'showne-contact/v1/forms/' . $id . '/submit' ) ); ?>" data-success-message="<?php echo esc_attr( showne_contact_success_message() ); ?>" enctype="multipart/form-data">
+    <form class="formvoro-form" method="post" data-endpoint="<?php echo esc_url( rest_url( 'showne-contact/v1/forms/' . $id . '/submit' ) ); ?>" data-success-message="<?php echo esc_attr( showne_contact_success_message() ); ?>" enctype="multipart/form-data">
         <?php foreach ( $schema as $field ) : $field_id = $instance . $field['id']; $required = ! empty( $field['required'] ); ?>
             <?php if ( 'hidden' === $field['type'] ) : ?><input type="hidden" name="<?php echo esc_attr( $field['id'] ); ?>" value="<?php echo esc_attr( $field['default_value'] ?? '' ); ?>"><?php continue; endif; ?>
             <div class="formvoro-field<?php echo esc_attr( isset( $field['width'] ) && 'half' === $field['width'] ? ' formvoro-field-half' : '' ); ?>" <?php if ( isset( $field['condition'] ) ) : ?>data-condition-field="<?php echo esc_attr( $field['condition']['field'] ); ?>" data-condition-equals="<?php echo esc_attr( $field['condition']['equals'] ); ?>" hidden<?php endif; ?>>
@@ -58,7 +58,7 @@ add_shortcode( 'formvoro', function ( $attributes ) {
             </div>
         <?php endforeach; ?>
         <div class="formvoro-honeypot" aria-hidden="true"><label><?php esc_html_e( 'Leave empty', 'formvoro' ); ?><input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <button type="submit"><?php echo esc_html( showne_contact_submit_label() ); ?></button><p class="formvoro-status" role="status" aria-live="polite"></p><noscript><?php esc_html_e( 'JavaScript is required to submit this form.', 'formvoro' ); ?></noscript>
+        <button type="submit" disabled><?php echo esc_html( showne_contact_submit_label() ); ?></button><p class="formvoro-status" role="status" aria-live="polite"></p><noscript><?php esc_html_e( 'JavaScript is required to submit this form.', 'formvoro' ); ?></noscript>
     </form>
     <?php
     return ob_get_clean();
@@ -72,10 +72,10 @@ add_action( 'admin_enqueue_scripts', function () {
     $post_id = isset( $_GET['post'] ) ? absint( $_GET['post'] ) : 0;
     $schema = $post_id ? get_post_meta( $post_id, '_formvoro_schema', true ) : null;
     if ( ! is_array( $schema ) || is_wp_error( showne_contact_validate_config( $schema ) ) ) $schema = showne_contact_default_schema();
-    wp_enqueue_script( 'showne-contact-builder', plugins_url( 'builder-admin.js', __FILE__ ), array( 'wp-i18n' ), '1.0.0-dev.7', true );
+    wp_enqueue_script( 'showne-contact-builder', plugins_url( 'builder-admin.js', __FILE__ ), array( 'wp-i18n' ), '1.0.0', true );
     wp_set_script_translations( 'showne-contact-builder', 'formvoro', plugin_dir_path( __FILE__ ) . 'languages' );
     wp_localize_script( 'showne-contact-builder', 'showneBuilder', array( 'fields' => $schema, 'submitLabel' => showne_contact_submit_label() ) );
-    wp_enqueue_style( 'showne-contact-admin', plugins_url( 'admin.css', __FILE__ ), array(), '1.1.6' );
+    wp_enqueue_style( 'showne-contact-admin', plugins_url( 'admin.css', __FILE__ ), array(), '1.1.12' );
 } );
 add_action( 'add_meta_boxes_formvoro_form', function () {
     add_meta_box( 'formvoro_form_fields', __( 'Form fields', 'formvoro' ), function ( $post ) {
@@ -100,7 +100,7 @@ add_action( 'save_post_formvoro_form', function ( $post_id, $post ) {
         }
         return;
     }
-    $saved = update_post_meta( $post_id, '_formvoro_schema', $schema );
+    $saved = update_post_meta( $post_id, '_formvoro_schema', wp_slash( $schema ) );
     if ( false === $saved && get_post_meta( $post_id, '_formvoro_schema', true ) !== $schema ) {
         set_transient( 'formvoro_form_error_' . get_current_user_id(), __( 'The form fields could not be saved. Check the previous configuration and try again.', 'formvoro' ), 60 );
         $old = get_post_meta( $post_id, '_formvoro_schema', true );
@@ -172,9 +172,9 @@ add_action( 'manage_showne_message_posts_custom_column', function ( $column, $id
 add_action( 'admin_enqueue_scripts', function () {
     $screen = get_current_screen();
     if ( ! $screen || ! ( ( 'formvoro_form' === $screen->post_type && in_array( $screen->base, array( 'post', 'edit' ), true ) ) || ( 'showne_message' === $screen->post_type && 'post' === $screen->base ) ) ) return;
-    wp_enqueue_script( 'formvoro-admin-forms', plugins_url( 'forms-admin.js', __FILE__ ), array( 'wp-i18n' ), '1.0.0-dev.3', true );
+    wp_enqueue_script( 'formvoro-admin-forms', plugins_url( 'forms-admin.js', __FILE__ ), array( 'wp-i18n' ), '1.0.0', true );
     wp_set_script_translations( 'formvoro-admin-forms', 'formvoro', plugin_dir_path( __FILE__ ) . 'languages' );
-    wp_enqueue_style( 'showne-contact-admin', plugins_url( 'admin.css', __FILE__ ), array(), '1.1.6' );
+    wp_enqueue_style( 'showne-contact-admin', plugins_url( 'admin.css', __FILE__ ), array(), '1.1.12' );
 } );
 function showne_contact_form_shortcode_control( $id ) {
     $value = '[formvoro id="' . absint( $id ) . '"]';
@@ -227,9 +227,9 @@ function showne_contact_import_form_document( $document ) {
     if ( '' === $name || mb_strlen( $name ) > 150 ) return new WP_Error( 'formvoro_invalid', __( 'The form name is invalid.', 'formvoro' ) );
     $schema = showne_contact_validate_config( $document['schema'] );
     if ( is_wp_error( $schema ) ) return $schema;
-    $id = wp_insert_post( array( 'post_type' => 'formvoro_form', 'post_status' => 'draft', 'post_title' => $name ), true );
+    $id = wp_insert_post( array( 'post_type' => 'formvoro_form', 'post_status' => 'draft', 'post_title' => wp_slash( $name ) ), true );
     if ( is_wp_error( $id ) || ! $id ) return new WP_Error( 'formvoro_import_failed', __( 'The form could not be created.', 'formvoro' ) );
-    if ( ! add_post_meta( $id, '_formvoro_schema', $schema, true ) ) {
+    if ( ! add_post_meta( $id, '_formvoro_schema', wp_slash( $schema ), true ) ) {
         wp_delete_post( $id, true );
         return new WP_Error( 'formvoro_import_failed', __( 'The form configuration could not be saved.', 'formvoro' ) );
     }
@@ -308,8 +308,8 @@ add_action( 'admin_post_formvoro_duplicate', function () {
     if ( ! $post || 'formvoro_form' !== $post->post_type || ! current_user_can( 'edit_post', $id ) ) wp_die( esc_html__( 'Form unavailable.', 'formvoro' ), '', array( 'response' => 404 ) );
     $schema = showne_contact_validate_config( get_post_meta( $id, '_formvoro_schema', true ) );
     if ( is_wp_error( $schema ) ) wp_die( esc_html__( 'This form does not have a valid configuration.', 'formvoro' ), '', array( 'response' => 400 ) );
-    $copy = wp_insert_post( array( 'post_type' => 'formvoro_form', 'post_status' => 'draft', 'post_title' => $post->post_title . ' (copy)' ), true );
+    $copy = wp_insert_post( array( 'post_type' => 'formvoro_form', 'post_status' => 'draft', 'post_title' => wp_slash( $post->post_title . ' (copy)' ) ), true );
     if ( is_wp_error( $copy ) || ! $copy ) wp_die( esc_html__( 'The draft copy could not be created.', 'formvoro' ), '', array( 'response' => 500 ) );
-    if ( ! add_post_meta( $copy, '_formvoro_schema', $schema, true ) ) { wp_delete_post( $copy, true ); wp_die( esc_html__( 'The draft copy could not be saved.', 'formvoro' ), '', array( 'response' => 500 ) ); }
+    if ( ! add_post_meta( $copy, '_formvoro_schema', wp_slash( $schema ), true ) ) { wp_delete_post( $copy, true ); wp_die( esc_html__( 'The draft copy could not be saved.', 'formvoro' ), '', array( 'response' => 500 ) ); }
     wp_safe_redirect( get_edit_post_link( $copy, 'raw' ) ); exit;
 } );

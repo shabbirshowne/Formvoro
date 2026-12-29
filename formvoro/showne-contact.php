@@ -3,7 +3,8 @@
  * Plugin Name: Formvoro
  * Plugin URI: https://shabbirshowne.com/
  * Description: Create contact forms, manage submissions, and receive email notifications from your WordPress dashboard.
- * Version: 1.0.0-dev
+ * Version: 1.0.0
+ * Requires PHP: 7.4
  * Author: Shabbir Showne
  * Author URI: https://shabbirshowne.com/
  * License: GPL-2.0-or-later
@@ -98,7 +99,7 @@ function showne_contact_process( WP_REST_Request $request, $schema, $form_id = 0
     $email = sanitize_email( $data['email'] );
     $subject = sanitize_text_field( $data['subject'] ?? '' );
     $message = sanitize_textarea_field( $data['message'] );
-    if ( ! $name || ! is_email( $email ) || ( $subject_required && '' === $subject ) || ! $message || ! isset( $data['consent'] ) || true !== $data['consent'] || mb_strlen( $name ) > 150 || strlen( $email ) > 254 || mb_strlen( $subject ) > 200 || mb_strlen( $message ) > 10000 ) {
+    if ( '' === $name || ! is_email( trim( $data['email'] ) ) || ! is_email( $email ) || ( $subject_required && '' === $subject ) || '' === $message || ! isset( $data['consent'] ) || true !== $data['consent'] || mb_strlen( $name ) > 150 || strlen( $email ) > 254 || mb_strlen( $subject ) > 200 || mb_strlen( $message ) > 10000 ) {
         return new WP_Error( 'invalid', __( 'Please check the required fields and your email address.', 'formvoro' ), array( 'status' => 400 ) );
     }
     $extra = array(); $attachment_required = false; $attachment_enabled = false;
@@ -175,7 +176,7 @@ function showne_contact_process( WP_REST_Request $request, $schema, $form_id = 0
         if ( get_transient( $rate_key ) ) return new WP_Error( 'rate_limit', __( 'Please wait a moment before sending another message.', 'formvoro' ), array( 'status' => 429 ) );
         if ( get_transient( $duplicate_key ) ) return new WP_Error( 'duplicate', __( 'This message was already submitted recently.', 'formvoro' ), array( 'status' => 409 ) );
         if ( ! set_transient( $rate_key, 1, MINUTE_IN_SECONDS ) ) return new WP_Error( 'submission_unavailable', __( 'Your message could not be processed. Please try again or email us directly.', 'formvoro' ), array( 'status' => 503 ) );
-        $id = wp_insert_post( array( 'post_type' => 'showne_message', 'post_status' => 'private', 'post_title' => '' === $subject ? __( 'No subject', 'formvoro' ) : $subject, 'post_content' => $message ), true );
+        $id = wp_insert_post( wp_slash( array( 'post_type' => 'showne_message', 'post_status' => 'private', 'post_title' => '' === $subject ? __( 'No subject', 'formvoro' ) : $subject, 'post_content' => $message ) ), true );
         if ( is_wp_error( $id ) || ! $id ) {
             delete_transient( $rate_key );
             return new WP_Error( 'save_failed', __( 'Your message could not be saved. Please email us directly.', 'formvoro' ), array( 'status' => 500 ) );
@@ -188,7 +189,7 @@ function showne_contact_process( WP_REST_Request $request, $schema, $form_id = 0
             showne_contact_discard_incomplete( $id, $rate_key );
             return new WP_Error( 'save_failed', __( 'Your message could not be saved. Please try again.', 'formvoro' ), array( 'status' => 500 ) );
         }
-        if ( ! add_post_meta( $id, '_showne_contact_name', $name, true ) || ! add_post_meta( $id, '_showne_contact_email', $email, true ) ) {
+        if ( ! add_post_meta( $id, '_showne_contact_name', wp_slash( $name ), true ) || ! add_post_meta( $id, '_showne_contact_email', $email, true ) ) {
             showne_contact_discard_incomplete( $id, $rate_key );
             return new WP_Error( 'save_failed', __( 'Your message could not be saved. Please try again.', 'formvoro' ), array( 'status' => 500 ) );
         }

@@ -169,7 +169,7 @@ function showne_contact_settings_page() {
 }
 add_action( 'admin_enqueue_scripts', function ( $hook ) {
     if ( false === strpos( $hook, 'showne-contact-' ) ) return;
-    wp_enqueue_style( 'showne-contact-admin', plugins_url( 'admin.css', __FILE__ ), array(), '1.1.11' );
+    wp_enqueue_style( 'showne-contact-admin', plugins_url( 'admin.css', __FILE__ ), array(), '1.1.12' );
 } );
 
 add_filter( 'manage_showne_message_posts_columns', function ( $columns ) {
@@ -233,7 +233,7 @@ add_action( 'save_post_showne_message', function ( $post_id ) {
         if ( strlen( $category ) <= 320 ) update_post_meta( $post_id, '_formvoro_category', wp_slash( $category ) );
     }
     $notes = isset( $_POST['showne_notes'] ) && is_string( $_POST['showne_notes'] ) ? sanitize_textarea_field( wp_unslash( $_POST['showne_notes'] ) ) : '';
-    update_post_meta( $post_id, '_showne_notes', $notes );
+    update_post_meta( $post_id, '_showne_notes', wp_slash( $notes ) );
 } );
 
 function showne_contact_inbox_filters() {
@@ -415,9 +415,9 @@ function showne_contact_diagnostics_page() {
             <a class="button" href="<?php echo esc_url( admin_url( 'edit.php?post_type=showne_message&page=showne-contact-tools#fv-tutorial' ) ); ?>"><?php esc_html_e( 'Tutorial', 'formvoro' ); ?></a>
             <a class="button" href="https://shabbirshowne.com/contact"><?php esc_html_e( 'Support & feedback', 'formvoro' ); ?></a>
             <details><summary class="button"><?php esc_html_e( 'Changelog', 'formvoro' ); ?></summary>
-                <p><?php esc_html_e( '1.0.0-dev includes inbox filters, message navigation, form previews, configuration backups and the About panel.', 'formvoro' ); ?></p>
+                <p><?php esc_html_e( '1.0.0 includes inbox filters, message navigation, form previews, configuration backups and the About panel.', 'formvoro' ); ?></p>
             </details>
-            <a class="button" href="https://github.com/shabbirshowne/Formvoro"><?php esc_html_e( 'GitHub (private)', 'formvoro' ); ?></a>
+            <a class="button" href="https://github.com/shabbirshowne/Formvoro"><?php esc_html_e( 'GitHub', 'formvoro' ); ?></a>
             <small>© 2026 Shabbir Showne</small>
         </footer>
     </section>
@@ -428,7 +428,7 @@ function showne_contact_diagnostics_page() {
 function showne_contact_diagnostic_values() {
     global $wpdb;
     $database_ok = $wpdb->check_connection( false );
-    return array( 'Plugin version' => '1.0.0-dev', 'WordPress version' => get_bloginfo( 'version' ), 'PHP version' => PHP_VERSION, 'Database connection' => $database_ok ? 'Available' : 'Unavailable', 'Notification status' => '1' === showne_contact_option( 'showne_contact_notify_enabled', '1' ) ? 'Enabled' : 'Disabled', 'Spam protection' => 'Honeypot, validation and rate limiting', 'Timezone' => wp_timezone_string() );
+    return array( 'Plugin version' => '1.0.0', 'WordPress version' => get_bloginfo( 'version' ), 'PHP version' => PHP_VERSION, 'Database connection' => $database_ok ? 'Available' : 'Unavailable', 'Notification status' => '1' === showne_contact_option( 'showne_contact_notify_enabled', '1' ) ? 'Enabled' : 'Disabled', 'Spam protection' => 'Honeypot, validation and rate limiting', 'Timezone' => wp_timezone_string() );
 }
 add_action( 'admin_post_showne_contact_diagnostic_export', function () {
     if ( ! current_user_can( 'manage_options' ) ) wp_die( esc_html__( 'Access denied.', 'formvoro' ), '', array( 'response' => 403 ) );

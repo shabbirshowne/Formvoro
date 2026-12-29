@@ -1,12 +1,12 @@
 # Formvoro
 
-**Development build. Not yet approved for public release.**
+**Version 1.0.0**
 
 Formvoro is a WordPress contact-form and submission manager. It stores messages as private WordPress posts, uses WordPress mail for notifications, and provides a dashboard, a basic form builder, CSV/JSON exports, privacy tools and diagnostics. Email acceptance by WordPress does not confirm inbox delivery.
 
 ## Try it on a test site
 
-1. Install and activate the development ZIP on an isolated WordPress site.
+1. Install and activate the plugin ZIP on an isolated WordPress site.
 2. Under Formvoro settings, confirm the notification recipient and other settings.
 3. Under Forms, create and publish an additional form; copy its shortcode into a page.
 4. Submit a test message and check the submission and notification mailbox.
@@ -19,7 +19,7 @@ Messages, sender information and optional attachments are stored in the WordPres
 
 ## Compatibility and migration
 
-The current candidate uses MySQL/MariaDB advisory locks and WordPress transients for duplicate protection; if either cannot be used, it returns an error rather than falsely confirming a submission. More database, persistent-cache, accessibility and security testing is required.
+Formvoro uses MySQL/MariaDB advisory locks and WordPress transients for duplicate protection; if either cannot be used, it returns an error rather than falsely confirming a submission. More database, persistent-cache, accessibility and security testing is required.
 
 Do not activate the old `showne-contact` and new `formvoro` installations together. Existing sites need a backup and a tested migration, including the site's cache-safe loader and preservation of the configured recipient, messages and metadata. The `showne_message` post type and existing REST routes remain in use.
 

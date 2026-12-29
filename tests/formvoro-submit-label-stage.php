@@ -11,7 +11,7 @@ if ( is_wp_error( $form_id ) || ! $form_id ) throw new Exception( 'Synthetic for
 try {
     update_post_meta( $form_id, '_formvoro_schema', showne_contact_default_schema() );
     $html = do_shortcode( '[formvoro id="' . $form_id . '"]' );
-    if ( false === strpos( $html, '<button type="submit">Start a conversation</button>' ) || false !== strpos( $html, '<b>Start' ) ) throw new Exception( 'Shortcode button incorrect.' );
+    if ( false === strpos( $html, '<button type="submit" disabled>Start a conversation</button>' ) || false !== strpos( $html, '<b>Start' ) ) throw new Exception( 'Shortcode button incorrect.' );
     $response = rest_do_request( new WP_REST_Request( 'GET', '/showne-contact/v1/config' ) );
     if ( 'Start a conversation' !== ( $response->get_data()['submit_label'] ?? null ) ) throw new Exception( 'Public config label incorrect.' );
     $settings = showne_contact_transfer_defaults(); $settings['recipient'] = 'owner@example.invalid';

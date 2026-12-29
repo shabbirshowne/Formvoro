@@ -13,6 +13,11 @@ if ( is_wp_error( $id ) || ! $id ) throw new Exception( 'Could not create test m
 $messages = array();
 $capture = function ( $result, $atts ) use ( &$messages ) { $messages[] = $atts; return true; };
 add_filter( 'pre_wp_mail', $capture, 10, 2 );
+$previous_options = array();
+foreach ( array( 'recipient', 'notify_enabled', 'autoreply_enabled', 'autoreply_from', 'autoreply_body', 'autoreply_from_name' ) as $suffix ) {
+    $key = 'showne_contact_' . $suffix;
+    $previous_options[ $key ] = get_option( $key, null );
+}
 try {
     update_post_meta( $id, '_showne_contact_attachment', array( 'name' => 'synthetic.png', 'mime' => 'image/png', 'data' => base64_encode( 'synthetic' ), 'size' => 9 ) );
     update_option( 'showne_contact_recipient', 'owner@example.invalid' );
@@ -49,6 +54,13 @@ try {
     if ( (string) $id !== (string) ( $query['message_id'] ?? '' ) || empty( $query['_wpnonce'] ) || ! wp_verify_nonce( $query['_wpnonce'], $nonce_action ) ) throw new Exception( 'Attachment link nonce is invalid.' );
     echo "PASS message rendering, attachment link, configurable sender and header injection rejection\n";
 } finally {
+    foreach ( $previous_options as $key => $value ) {
+        if ( null === $value ) {
+            delete_option( $key );
+        } else {
+            update_option( $key, $value );
+        }
+    }
     remove_filter( 'pre_wp_mail', $capture, 10 );
     wp_delete_post( $id, true );
 }

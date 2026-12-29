@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a clean development ZIP with the WordPress.org Formvoro folder slug."""
+"""Build a clean plugin ZIP with the WordPress.org Formvoro folder slug."""
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 import argparse
@@ -25,4 +25,4 @@ with ZipFile(args.output, "x", compression=ZIP_DEFLATED, compresslevel=9) as arc
         if path.relative_to(source).as_posix() == "assets/formvoro-icon.png":
             continue
         archive.write(path, Path("formvoro") / path.relative_to(source))
-print(f"Created development package: {args.output}")
+print(f"Created plugin package: {args.output}")

@@ -1,6 +1,7 @@
 # Changelog
 
-## Unreleased
+## 1.0.0
 
-- Work in progress: management interface, notifications, privacy integration, export and diagnostics.
-- No public release has been made. Compatibility, security and migration testing remain outstanding.
+- Create and embed forms with conditional questions, file uploads and a responsive preview.
+- Manage private submissions, notes, notifications, exports, privacy requests and retention.
+- Review diagnostics and learn the workflow with the built-in tutorial.

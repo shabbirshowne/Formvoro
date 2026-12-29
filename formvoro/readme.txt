@@ -1,7 +1,8 @@
 === Formvoro ===
 Tags: contact form, forms, email, submissions
 Tested up to: 7.2
-Stable tag: 1.0.0-dev
+Requires PHP: 7.4
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -11,7 +12,7 @@ Create contact forms, manage private submissions, and receive email notification
 
 Formvoro is a contact-form and submission manager for WordPress. Create additional forms using the form builder, publish them with a shortcode, and manage the messages received in your dashboard.
 
-The development version includes configurable notification and confirmation emails, CSV and JSON exports, privacy tools, spam controls, and optional attachment support. It is not yet a public release; migration, security and compatibility testing remain in progress.
+Formvoro includes configurable notification and confirmation emails, CSV and JSON exports, privacy tools, spam controls, and optional attachment support.
 
 = Privacy and data =
 
@@ -19,7 +20,7 @@ Submissions, sender details and optional attachments are stored in the site's Wo
 
 = Requirements and limitations =
 
-This development build uses MySQL/MariaDB advisory locks to prevent concurrent duplicate submissions. If locks or the cache needed for submission markers are unavailable, the form returns an error rather than reporting a false success. Further compatibility testing is required across database and object-cache configurations. The form requires JavaScript. Additional forms currently require name, email, subject, message and privacy consent fields. Attachments are limited to one PDF, PNG or JPEG file of up to 1 MB; no malware scanning is included. WordPress accepting an email does not guarantee delivery to an inbox.
+Formvoro uses MySQL/MariaDB advisory locks to prevent concurrent duplicate submissions. If locks or the cache needed for submission markers are unavailable, the form returns an error rather than reporting a false success. Further compatibility testing is required across database and object-cache configurations. The form requires JavaScript. Name, email, message and consent are required. Subject can be optional. Attachments are limited to one PDF, PNG or JPEG file of up to 1 MB; no malware scanning is included. WordPress accepting an email does not guarantee delivery to an inbox.
 
 == Installation ==
 
@@ -29,7 +30,7 @@ This development build uses MySQL/MariaDB advisory locks to prevent concurrent d
 4. Copy the form's shortcode into a page and publish the page.
 5. Submit a test message and check both the Submissions screen and the notification mailbox.
 
-Existing sites using the earlier showne-contact folder require a backed-up, separately tested migration; do not activate both versions together. This development version is not yet suitable for a public release.
+Existing sites using the earlier showne-contact folder require a backed-up, separately tested migration; do not activate both versions together.
 
 == Frequently Asked Questions ==
 
@@ -47,5 +48,5 @@ Saved submissions and settings are retained. Use the WordPress privacy tools or 
 
 == Changelog ==
 
-= Unreleased =
-* Development work on forms, submissions, notifications, privacy and compatibility testing.
+= 1.0.0 =
+* Initial release with form builder, private submissions, email notifications, spam controls, exports and an illustrated tutorial.

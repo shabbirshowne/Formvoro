@@ -6,7 +6,7 @@
 
 Formvoro stores messages in WordPress so you can still read a submission if its notification email fails. Build forms, review attachments, assign categories and track replies from your dashboard.
 
-**Version** 1.0.0-dev · **Maintainer** [Shabbir Showne](https://shabbirshowne.com/) · [GPL-2.0-or-later](LICENSE)
+**Version** 1.0.0 · **Maintainer** [Shabbir Showne](https://shabbirshowne.com/) · [GPL-2.0-or-later](LICENSE)
 
 ## [Start here · Illustrated tutorial](docs/tutorial.md)
 
@@ -41,4 +41,8 @@ Follow a workshop inquiry from the first field to the saved submission. The guid
 
 The installable code lives in [formvoro/](formvoro/). The repository also contains the packaging script, isolated WordPress tests and operating guides. Site themes, hosting configuration, production data and credentials are outside the product. The GitHub source archive includes development files. Use the packaging script for WordPress installation.
 
-This is a development snapshot. It has not been submitted to the WordPress.org directory.
+## Downloads
+
+[Get the installation ZIP on GitHub](https://github.com/shabbirshowne/Formvoro/releases/latest) · [Check the WordPress.org directory for Formvoro](https://wordpress.org/plugins/search/formvoro/)
+
+Use the GitHub release ZIP until an official listing by Shabbir Showne is available.

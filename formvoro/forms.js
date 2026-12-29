@@ -38,5 +38,7 @@
       } catch (error) { status.textContent = error instanceof Error ? error.message : __('Please try again later.', 'formvoro'); }
       finally { button.disabled = false; }
     });
+    const submit = form.querySelector('button[type="submit"]');
+    if (submit) submit.disabled = false;
   });
 })();

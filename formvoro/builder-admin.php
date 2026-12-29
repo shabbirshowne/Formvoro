@@ -5,7 +5,7 @@ add_action( 'admin_menu', function () {
 } );
 add_action( 'admin_enqueue_scripts', function ( $hook ) {
     if ( false === strpos( $hook, 'showne-contact-builder' ) ) return;
-    wp_enqueue_script( 'showne-contact-builder', plugins_url( 'builder-admin.js', __FILE__ ), array( 'wp-i18n' ), '1.0.0-dev.6', true );
+    wp_enqueue_script( 'showne-contact-builder', plugins_url( 'builder-admin.js', __FILE__ ), array( 'wp-i18n' ), '1.0.0', true );
     wp_set_script_translations( 'showne-contact-builder', 'formvoro', plugin_dir_path( __FILE__ ) . 'languages' );
     wp_localize_script( 'showne-contact-builder', 'showneBuilder', array( 'fields' => showne_contact_get_schema(), 'submitLabel' => showne_contact_submit_label() ) );
 } );

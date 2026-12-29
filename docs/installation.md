@@ -7,8 +7,8 @@ Use a disposable WordPress site first. The site needs JavaScript, accessible Wor
 From the repository root with Python 3 installed, run
 
 ```sh
-python3 scripts/package-formvoro.py formvoro-dev.zip
-unzip -t formvoro-dev.zip
+python3 scripts/package-formvoro.py formvoro-1.0.0.zip
+unzip -t formvoro-1.0.0.zip
 ```
 
 The script requires a new output filename. It packages the plugin under a single formvoro directory and excludes the unused background icon. In WordPress, choose **Plugins → Add Plugin → Upload Plugin**, select the ZIP, install and activate. Open **Formvoro → Diagnostics** to check the environment.
