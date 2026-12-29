@@ -45,4 +45,4 @@ The installable code lives in [formvoro/](formvoro/). The repository also contai
 
 [Get the installation ZIP on GitHub](https://github.com/shabbirshowne/Formvoro/releases/latest) · [Check the WordPress.org directory for Formvoro](https://wordpress.org/plugins/search/formvoro/)
 
-Use the GitHub release ZIP until an official listing by Shabbir Showne is available.
+Formvoro 1.0.0 passed the WordPress.org automated scan and is awaiting manual review. [Download the submitted ZIP](https://github.com/shabbirshowne/Formvoro/releases/download/v1.0.0/formvoro-1.0.0-wporg.zip). It differs from the original release only in the Plugin URI header.

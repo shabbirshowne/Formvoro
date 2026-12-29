@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Formvoro
- * Plugin URI: https://shabbirshowne.com/
+ * Plugin URI: https://github.com/shabbirshowne/Formvoro
  * Description: Create contact forms, manage submissions, and receive email notifications from your WordPress dashboard.
  * Version: 1.0.0
  * Requires PHP: 7.4
